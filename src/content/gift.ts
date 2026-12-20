@@ -1,7 +1,7 @@
 import songUrl from '@/ايتها الوردة.m4a?url';
 
 export const gift = {
-  recipientName: "حبيبتي",
+  recipientName: "ريومة",
   senderName: "",
 
   audio: {
@@ -23,8 +23,8 @@ export const gift = {
       "يا وردتي",
       "يا ريحانتي",
       "يا أجمل صدفة",
-      "يا روحي",
-      "يا ملكة تفاصيل أيامي",
+      "يا ريومة",
+      "يا أجمل تفاصيل أيامي",
       "ويا أجمل من كل الزهور",
     ],
     next: "التالي",
@@ -50,7 +50,7 @@ export const gift = {
       { id: "lyric-2", label: "لأنج غير", tone: "saffron", position: { x: 86, y: 20 } },
       { id: "lyric-3", label: "يا ريحانتي", tone: "botanical", position: { x: 18, y: 70 } },
       { id: "lyric-4", label: "لأجمل تفاصيلج", tone: "violet", position: { x: 82, y: 72 } },
-      { id: "lyric-5", label: "يا روحي", tone: "terracotta", position: { x: 50, y: 12 } },
+      { id: "lyric-5", label: "يا ريومة", tone: "terracotta", position: { x: 50, y: 12 } },
     ],
   },
 
@@ -186,7 +186,7 @@ export const gift = {
 
 وأكو أشياء هواية يمكن ما أعرف أوصفها بالطريقة الصح
 
-بس أحبج وأحب كل التفاصيل اللي تخلّيج إنتِ
+بس شفتج وأحب كل التفاصيل اللي تخلّيج إنتِ
 
 وهذا المكان الصغير سويته حتى يكون عندج شيء ترجعين إله وتشوفين شكد إنتِ مميزة عندي`,
   },
