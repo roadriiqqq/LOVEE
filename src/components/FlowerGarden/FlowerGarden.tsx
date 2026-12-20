@@ -47,7 +47,7 @@ export function FlowerGarden({ openedIds, onOpen }: FlowerGardenProps) {
           preserveAspectRatio="none"
           aria-hidden="true"
         >
-          <path d="M0 42 C90 14 230 66 400 28 L400 80 L0 80 Z" fill="#E6ECE0" />
+          <path d="M0 42 C90 14 230 66 400 28 L400 80 L0 80 Z" fill="#1D5C3A" />
         </svg>
         {allFlowers.map((flower, i) => {
           const isHidden = flower.id === hiddenFlower.id;

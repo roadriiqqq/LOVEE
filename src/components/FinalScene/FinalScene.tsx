@@ -1,6 +1,6 @@
 import { gift } from '@/content/gift';
 import { useInView } from '@/hooks/useInView';
-import { IllustratedGirl } from '@/components/IllustratedGirl/IllustratedGirl';
+import { ChristmasTree } from '@/components/ChristmasTree/ChristmasTree';
 import { Bloom, type FlowerTone } from '@/components/FlowerGarden/Bloom';
 
 const FLOWER_SPOTS: { x: number; y: number; size: number; tone: FlowerTone }[] = [
@@ -45,7 +45,7 @@ export function FinalScene({ progress, onRestart }: FinalSceneProps) {
               </span>
             </span>
           ))}
-          <IllustratedGirl className="music-reactive-soft absolute left-1/2 top-[8%] h-[84%] w-[56%] -translate-x-1/2" />
+          <ChristmasTree className="music-reactive-soft absolute left-1/2 top-[8%] h-[84%] w-[56%] -translate-x-1/2 drop-shadow-[0_0_36px_rgba(40,123,219,0.25)]" />
         </div>
 
         <div className="mt-10 min-h-[12rem] space-y-3">

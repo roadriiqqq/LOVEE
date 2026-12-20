@@ -1,13 +1,11 @@
 import { useMemo } from 'react';
-import type { FlowerTone } from '@/components/FlowerGarden/Bloom';
-import { toneColors } from '@/components/FlowerGarden/flowerTones';
 
-const PETAL_TONES: FlowerTone[] = ['burgundy', 'saffron', 'terracotta', 'violet', 'botanical'];
+const WINTER_PETALS = ['#A9D5FF', '#F1F5FA', '#287BDB', '#E53950', '#7ED0E8'];
 
 function PetalShape({ color, size }: { color: string; size: number }) {
   return (
     <svg viewBox="0 0 20 20" width={size} height={size} aria-hidden="true">
-      <path d="M10 0 C17 6 18 14 10 20 C2 14 3 6 10 0 Z" fill={color} opacity={0.8} />
+      <circle cx="10" cy="10" r="4" fill={color} opacity={0.9} />
     </svg>
   );
 }
@@ -21,8 +19,8 @@ export function PetalField({ count = 14 }: { count?: number }) {
         delay: -Math.random() * 18,
         duration: 16 + Math.random() * 10,
         drift: (Math.random() - 0.5) * 120,
-        size: 9 + Math.random() * 7,
-        tone: PETAL_TONES[i % PETAL_TONES.length],
+        size: 5 + Math.random() * 4,
+        color: WINTER_PETALS[i % WINTER_PETALS.length],
       })),
     [count],
   );
@@ -40,7 +38,7 @@ export function PetalField({ count = 14 }: { count?: number }) {
             ['--drift' as string]: `${p.drift}px`,
           }}
         >
-          <PetalShape color={toneColors[p.tone].petal} size={p.size} />
+          <PetalShape color={p.color} size={p.size} />
         </div>
       ))}
     </div>
@@ -48,11 +46,10 @@ export function PetalField({ count = 14 }: { count?: number }) {
 }
 
 interface PetalBurstProps {
-  tone: FlowerTone;
   onDone: () => void;
 }
 
-export function PetalBurst({ tone, onDone }: PetalBurstProps) {
+export function PetalBurst({ onDone }: PetalBurstProps) {
   const pieces = useMemo(
     () =>
       Array.from({ length: 8 }, (_, i) => {
@@ -78,7 +75,7 @@ export function PetalBurst({ tone, onDone }: PetalBurstProps) {
             ['--ty' as string]: `${p.ty}px`,
           }}
         >
-          <PetalShape color={toneColors[tone].petal} size={12} />
+          <PetalShape color={WINTER_PETALS[0]} size={12} />
         </span>
       ))}
     </div>

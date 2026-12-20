@@ -1,5 +1,5 @@
 import { gift } from '@/content/gift';
-import { IllustratedGirl } from '@/components/IllustratedGirl/IllustratedGirl';
+import { ChristmasTree } from '@/components/ChristmasTree/ChristmasTree';
 import { Bloom } from '@/components/FlowerGarden/Bloom';
 
 interface IntroSceneProps {
@@ -19,8 +19,8 @@ export function IntroScene({ onOpen }: IntroSceneProps) {
           {answer}
         </p>
 
-        <div className="relative mt-8 h-[min(46svh,360px)] w-[calc(min(46svh,360px)*2/3)] animate-fade-in md:h-[380px] md:w-[320px]" style={{ animationDelay: '3s' }}>
-          <IllustratedGirl className="h-full w-full music-reactive-soft" />
+        <div className="relative mt-8 h-[min(46svh,360px)] w-[calc(min(46svh,360px)*2/3)] animate-fade-in md:h-[380px] md:w-[320px] night-sky-stars rounded-[2rem]" style={{ animationDelay: '3s' }}>
+          <ChristmasTree className="h-full w-full music-reactive-soft drop-shadow-[0_0_40px_rgba(40,123,219,0.25)]" />
         </div>
 
         <a

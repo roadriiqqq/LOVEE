@@ -28,7 +28,7 @@ export function GardenFlower({ label, tone, opened, hidden = false, position, sw
       className="group absolute h-28 w-20 -translate-x-1/2 -translate-y-1/2 touch-manipulation select-none md:h-36 md:w-28"
       style={{ left: `${position.x}%`, top: `${position.y}%` }}
     >
-      {bursting && <PetalBurst tone={tone} onDone={() => setBursting(false)} />}
+      {bursting && <PetalBurst onDone={() => setBursting(false)} />}
       <svg viewBox="-60 -62 120 170" className="h-full w-full overflow-visible" aria-hidden="true">
         <g
           className="animate-sway"

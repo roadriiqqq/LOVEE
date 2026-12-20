@@ -4,7 +4,7 @@ import { gift } from '@/content/gift';
 import type { LyricPhrase } from '@/content/lyricsTimeline';
 import type { AudioControls } from '@/hooks/useAudio';
 import { useLyricScene } from '@/hooks/useLyricScene';
-import { IllustratedGirl } from '@/components/IllustratedGirl/IllustratedGirl';
+import { ChristmasTree } from '@/components/ChristmasTree/ChristmasTree';
 import { Bloom } from '@/components/FlowerGarden/Bloom';
 import { SyncedLyrics } from '@/components/PoemSequence/SyncedLyrics';
 import { PetalBurst } from '@/components/PetalEffects/PetalField';
@@ -41,7 +41,7 @@ export function LyricScene({ audio, phrases }: LyricSceneProps) {
     >
       <div className="relative z-10 flex w-full max-w-3xl flex-col items-center">
         <div className="relative flex h-[min(38svh,330px)] w-[min(52vw,330px)] min-w-[190px] items-center justify-center md:h-[370px] md:w-[300px]">
-          <IllustratedGirl className={`music-reactive-soft h-full w-full transition-transform duration-1000 ${finalVisible ? 'scale-[1.04]' : ''}`} />
+          <ChristmasTree className={`music-reactive-soft h-full w-full drop-shadow-[0_0_36px_rgba(40,123,219,0.25)] transition-transform duration-1000 ${finalVisible ? 'scale-[1.04]' : ''}`} />
           {gift.lyricScene.flowers.map((flower, index) => (
             <SceneFlowerButton
               key={flower.id}
@@ -56,7 +56,7 @@ export function LyricScene({ audio, phrases }: LyricSceneProps) {
 
         <div className="relative mt-5 w-full max-w-2xl px-2">
           <SyncedLyrics getTime={audio.getTime} phrases={phrases} />
-          {phraseBurst > 0 && phase === 'playing' && <PetalBurst key={phraseBurst} tone="terracotta" onDone={() => undefined} />}
+          {phraseBurst > 0 && phase === 'playing' && <PetalBurst key={phraseBurst} onDone={() => undefined} />}
         </div>
 
         <div className="mt-7 flex items-center gap-2" role="list" aria-label="تقدم الكلمات">
