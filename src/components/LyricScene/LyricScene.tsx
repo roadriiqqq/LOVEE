@@ -37,7 +37,7 @@ export function LyricScene({ audio, phrases }: LyricSceneProps) {
     <section
       ref={sceneRef}
       id="poem"
-      className={`relative flex min-h-[100svh] items-center justify-center overflow-hidden px-5 py-20 text-center transition-colors duration-1000 ${finalVisible ? 'bg-burgundy-wash/30' : ''}`}
+      className={`night-sky-stars relative flex min-h-[100svh] items-center justify-center overflow-hidden px-5 py-20 text-center transition-colors duration-1000 ${finalVisible ? 'bg-burgundy-wash/30' : ''}`}
     >
       <div className="relative z-10 flex w-full max-w-3xl flex-col items-center">
         <div className="relative flex h-[min(38svh,330px)] w-[min(52vw,330px)] min-w-[190px] items-center justify-center md:h-[370px] md:w-[300px]">

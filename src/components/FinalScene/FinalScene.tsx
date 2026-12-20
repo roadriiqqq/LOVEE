@@ -29,7 +29,7 @@ export function FinalScene({ progress, onRestart }: FinalSceneProps) {
   const saturation = 0.6 + progress * 0.4;
 
   return (
-    <section ref={ref} id="finale" className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 py-24 text-center">
+    <section ref={ref} id="finale" className="night-sky-stars relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 py-24 text-center">
       <div className="relative flex w-full max-w-xl flex-col items-center">
         <div className="relative aspect-[4/5] w-full md:aspect-[5/4]" style={{ filter: `saturate(${saturation})` }}>
           {visibleFlowers.map((spot, i) => (

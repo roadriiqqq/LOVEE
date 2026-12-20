@@ -2,8 +2,8 @@
 
 ## Product intent & audience
 
-- Arabic-language personal/celebratory single-page app (Vite + React) dedicated to a close friend «ريام» («ريومة»); gift-style page with a song and timed lyrics. Relationship is platonic friendship, not romance.
-- Latest direction: full visual transformation into a dark Christmas scene — girl illustration replaced by a detailed SVG Christmas tree as the dominant visual across intro, lyrics, and closing scenes.
+- Arabic-language personal/celebratory single-page app (Vite + React) dedicated to a close friend «ريام» («ريومة»); gift-style page with a song and timed lyrics. Platonic friendship, not romance.
+- Full visual identity: dark Christmas scene — SVG Christmas tree is the dominant visual across intro, lyrics, and closing scenes.
 
 ## Brand personality & voice
 
@@ -13,23 +13,24 @@
 
 ## Visual design & UX direction
 
-- Dark Christmas palette (defined as CSS variables/design tokens): deep blacks (#05070D, #090C14), navy/blues (#07152E, #0B2450, #1455A0, #287BDB), reds (#8B1428, #C51F36, #E53950), ice/snow accents (#A9D5FF, #F1F5FA). No cream/beige/ivory may remain in the UI; intentional white only for snow/star/ornaments.
-- Cinematic background: black foundation, navy atmosphere, faint blue radial light around tree, subtle red edge glows, drifting snow/star particles. Avoid flat black and avoid excessive neon.
-- Christmas tree (SVG) composition: golden 5-point star topper with shimmer/sparkles, four pine foliage layers, red spiral garland with moving light pulse, ~19 glass ornaments (red/gold/blue/pink/sky/white), 4 wrapped gifts (purple/green/red/blue) with ribbons/bows, elliptical snow base with sparkles. Gifts secondary to tree.
-- Restrained continuous animations: star shimmer, light pulses, ornament glow, snow particles, subtle foliage movement, garland light travel. No tree shaking/spinning; lightweight.
-- Hierarchy: tree → star → garland/ornaments → atmosphere → particles → UI controls. Negative space around tree; snow particles/atmosphere must not obscure it.
-- RTL Arabic layout; buttons: red for primary, deep blue for secondary, blue borders, red hover highlights; high-contrast snow-white text.
-- Responsive: tree scales naturally on mobile (no clipping topper/snow base, no horizontal overflow, controls preserved); no cropping.
+- Dark Christmas palette via CSS variables/design tokens: deep blacks (#05070D, #090C14), navy/blues (#07152E, #0B2450, #1455A0, #287BDB), reds (#8B1428, #C51F36, #E53950), ice/snow accents (#A9D5FF, #F1F5FA). No cream/beige/ivory; white only for snow/star/ornaments.
+- Cinematic background: black foundation, navy atmosphere, faint blue radial glow around tree, subtle red edge glows, drifting snow/star particles, star-filled sky behind all main scenes. Avoid flat black and excessive neon.
+- Tree (SVG), refined toward a user-provided reference image of a densely lit tree: clear triangular silhouette with dense full pine layers (not detached branches), small square glowing "grid light" texture details, more ornaments, red gradient garland, golden star topper, gifts around the snowy base. Gifts secondary to tree.
+- Restrained continuous animations: star shimmer, light pulses, ornament glow, snow particles, garland light travel. No tree shaking/spinning.
+- Hierarchy: tree → star → garland/ornaments → atmosphere → particles → UI controls; negative space around tree.
+- RTL Arabic layout; buttons: red primary, deep blue secondary, blue borders, red hover; high-contrast snow-white text.
+- Responsive: tree scales on mobile without clipping topper/snow base or horizontal overflow.
 
 ## Decisions, constraints & rationale
 
 - Romantic wording reframed as friendship; song lyrics and their timings kept verbatim/untouched.
-- Color transformation done via existing token names so all components shift without breaking classes; snow-white particle system replaced the old petals (PetalBurst retuned to winter colors).
-- Reused existing architecture; girl illustration deleted; tree rendered in all three scenes via a dedicated component; no new dependencies, no backend.
-- All existing functionality (player, lyric sync, scroll lock, modals) preserved; build passes.
+- Color transformation done via existing token names so components shift without breaking classes; petal system retuned to winter colors (PetalBurst).
+- Girl illustration deleted; tree rendered in all three scenes via a dedicated component. Fixed duplicate SVG gradient IDs when the tree appears in multiple scenes (unique IDs per instance).
+- Reused existing architecture; no new dependencies, no backend. Player, lyric sync, scroll lock, modals preserved; TS/ESLint/build pass.
+- No in-session browser preview: visual verification on device still pending user review.
 
 ## Open questions & assumptions
 
-- Assumed song lyrics stay verbatim; confirm if they too need softening.
+- Assumed lyrics stay verbatim; confirm if they need softening.
 - Exact occasion (birthday? appreciation?) unconfirmed.
-- Lighting balance of the new dark theme awaits user visual review (screenshot capture not possible in-session).
+- Balance of the dark theme and the new dense-tree look awaits user visual review against the reference image.

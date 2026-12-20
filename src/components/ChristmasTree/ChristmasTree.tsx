@@ -1,3 +1,5 @@
+import { useId } from 'react';
+
 const EVERGREEN = '#1D5C3A';
 const EVERGREEN_LIGHT = '#2E7D4F';
 const NEEDLE_LIGHT = '#3E9B63';
@@ -62,6 +64,33 @@ function starPoints(cx: number, cy: number, outer: number, inner: number): strin
   return pts.join(' ');
 }
 
+function FoliageMass({ top, bottom, halfWidth, fill }: { top: number; bottom: number; halfWidth: number; fill: string }) {
+  const points: string[] = [`200,${top}`, `${200 - halfWidth * 0.55},${bottom - 28}`];
+  for (let i = 0; i <= 8; i++) {
+    const x = 200 - halfWidth + (halfWidth * 2 * i) / 8;
+    const y = bottom - (i % 2 === 0 ? 8 : 22);
+    points.push(`${x},${y}`);
+  }
+  points.push(`${200 + halfWidth * 0.55},${bottom - 28}`);
+  return <polygon points={points.join(' ')} fill={fill} stroke="#123D31" strokeWidth="2" strokeLinejoin="round" />;
+}
+
+function PixelNeedles() {
+  return (
+    <g>
+      {Array.from({ length: 108 }, (_, i) => {
+        const row = i % 12;
+        const column = Math.floor(i / 12);
+        const y = 215 + row * 25 + (column % 2) * 4;
+        const width = 18 + row * 13;
+        const x = 200 - width + ((column * 37 + row * 19) % (width * 2));
+        const color = i % 7 === 0 ? '#3E9B63' : i % 3 === 0 ? '#2E7D4F' : '#1D5C3A';
+        return <rect key={i} x={x} y={y} width={3 + (i % 3)} height={5 + (i % 2) * 2} rx="1" fill={color} opacity={0.65 + (i % 4) * 0.07} transform={`rotate(${(i % 5) * 8 - 16} ${x} ${y})`} />;
+      })}
+    </g>
+  );
+}
+
 function BranchLayer({ y, halfWidth, drop, dense }: { y: number; halfWidth: number; drop: number; dense: number }) {
   const tips = [];
   for (let i = 0; i <= dense; i++) {
@@ -121,35 +150,38 @@ function GarlandSpiral() {
 }
 
 export function ChristmasTree({ className }: { className?: string }) {
+  const treeId = useId().replace(/:/g, '');
+  const gradientId = (name: string) => `${treeId}-${name}`;
+
   return (
     <svg viewBox="0 0 400 600" className={className} role="img" aria-label="شجرة عيد الميلاد">
       <defs>
-        <radialGradient id="tree-halo" cx="50%" cy="42%" r="55%">
+        <radialGradient id={gradientId('tree-halo')} cx="50%" cy="42%" r="55%">
           <stop offset="0%" stopColor="#1455A0" stopOpacity="0.4" />
           <stop offset="100%" stopColor="#1455A0" stopOpacity="0" />
         </radialGradient>
-        <radialGradient id="ornament-gloss" cx="35%" cy="30%" r="70%">
+        <radialGradient id={gradientId('ornament-gloss')} cx="35%" cy="30%" r="70%">
           <stop offset="0%" stopColor="#F1F5FA" stopOpacity="0.85" />
           <stop offset="45%" stopColor="#F1F5FA" stopOpacity="0.12" />
           <stop offset="100%" stopColor="#F1F5FA" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id="snow-base" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={gradientId('snow-base')} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#F1F5FA" />
           <stop offset="100%" stopColor="#B9CCE4" />
         </linearGradient>
-        <radialGradient id="star-halo" cx="50%" cy="50%" r="50%">
+        <radialGradient id={gradientId('star-halo')} cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor={GOLD} stopOpacity="0.55" />
           <stop offset="100%" stopColor={GOLD} stopOpacity="0" />
         </radialGradient>
       </defs>
 
-      <ellipse cx={200} cy={300} rx={195} ry={290} fill="url(#tree-halo)" />
+      <ellipse cx={200} cy={300} rx={195} ry={290} fill={`url(#${gradientId('tree-halo')})`} />
 
       {/* trunk */}
       <rect x={186} y={512} width={28} height={30} rx={4} fill="#4A2F1D" />
 
       {/* snow base */}
-      <ellipse cx={200} cy={540} rx={170} ry={30} fill="url(#snow-base)" />
+      <ellipse cx={200} cy={540} rx={170} ry={30} fill={`url(#${gradientId('snow-base')})`} />
       <ellipse cx={200} cy={536} rx={140} ry={22} fill="#F1F5FA" />
       {[
         { x: 96, y: 534, d: 0 },
@@ -160,11 +192,17 @@ export function ChristmasTree({ className }: { className?: string }) {
         <circle key={i} cx={s.x} cy={s.y} r={1.6} fill="#F1F5FA" className="animate-twinkle" style={{ animationDelay: `${s.d}s` }} />
       ))}
 
-      {/* foliage — three zones */}
+      {/* layered evergreen silhouette */}
+      <FoliageMass top={176} bottom={286} halfWidth={70} fill="#174C35" />
+      <FoliageMass top={224} bottom={390} halfWidth={120} fill="#155139" />
+      <FoliageMass top={288} bottom={494} halfWidth={172} fill="#123F32" />
+
+      {/* layered branch edges */}
       <BranchLayer y={210} halfWidth={62} drop={26} dense={7} />
       <BranchLayer y={300} halfWidth={110} drop={34} dense={9} />
       <BranchLayer y={396} halfWidth={156} drop={44} dense={11} />
       <BranchLayer y={478} halfWidth={168} drop={40} dense={11} />
+      <PixelNeedles />
 
       {/* needle glyphs for texture */}
       <g fill={NEEDLE_LIGHT} opacity={0.55}>
@@ -186,7 +224,7 @@ export function ChristmasTree({ className }: { className?: string }) {
         <g key={i}>
           {o.glow && <circle cx={o.x} cy={o.y} r={o.r + 7} fill={o.fill} opacity={0.18} className="animate-twinkle" style={{ animationDelay: `${(i % 5) * 0.6}s` }} />}
           <circle cx={o.x} cy={o.y} r={o.r} fill={o.fill} stroke="rgba(5,7,13,0.5)" strokeWidth={1} />
-          <circle cx={o.x} cy={o.y} r={o.r} fill="url(#ornament-gloss)" />
+          <circle cx={o.x} cy={o.y} r={o.r} fill={`url(#${gradientId('ornament-gloss')})`} />
           <rect x={o.x - 1.5} y={o.y - o.r - 5} width={3} height={5} rx={1} fill={GOLD_DEEP} />
         </g>
       ))}
@@ -205,7 +243,7 @@ export function ChristmasTree({ className }: { className?: string }) {
 
       {/* star topper */}
       <g className="animate-star-shimmer" style={{ transformOrigin: '200px 150px', transformBox: 'view-box' }}>
-        <circle cx={200} cy={148} r={54} fill="url(#star-halo)" />
+        <circle cx={200} cy={148} r={54} fill={`url(#${gradientId('star-halo')})`} />
         <polygon points={starPoints(200, 148, 30, 12)} fill={GOLD} stroke={GOLD_DEEP} strokeWidth={2} strokeLinejoin="round" />
         <polygon points={starPoints(200, 146, 16, 6.5)} fill="#FBE7A8" opacity={0.85} />
       </g>
