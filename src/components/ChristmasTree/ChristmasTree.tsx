@@ -103,6 +103,7 @@ export function ChristmasTree({ className }: { className?: string }) {
   const glossId = `${id}-gloss`;
   const haloId = `${id}-halo`;
   const snowId = `${id}-snow`;
+  const gridId = `${id}-grid`;
 
   return (
     <svg viewBox="0 0 480 640" className={className} role="img" aria-label="شجرة عيد الميلاد">
@@ -120,6 +121,9 @@ export function ChristmasTree({ className }: { className?: string }) {
           <stop offset="0%" stopColor="#F1F5FA" />
           <stop offset="100%" stopColor="#A9D5FF" />
         </linearGradient>
+        <clipPath id={gridId}>
+          <path d="M240 110 L52 524 Q240 551 428 524 Z" />
+        </clipPath>
       </defs>
 
       <ellipse cx="240" cy="320" rx="235" ry="305" fill={`url(#${haloId})`} />
@@ -139,6 +143,10 @@ export function ChristmasTree({ className }: { className?: string }) {
         {PIXELS.map((pixel, index) => (
           <rect key={index} x={pixel.x} y={pixel.y} width={pixel.size} height={pixel.size * 1.7} rx="0.7" fill={index % 9 === 0 ? '#7ED0E8' : index % 4 === 0 ? '#3E9B63' : '#2E7D4F'} opacity={pixel.opacity} />
         ))}
+      </g>
+      <g clipPath={`url(#${gridId})`} opacity="0.18" stroke="#A9D5FF" strokeWidth="0.7">
+        {Array.from({ length: 15 }, (_, index) => <line key={`v-${index}`} x1={80 + index * 23} y1="116" x2={80 + index * 23} y2="532" />)}
+        {Array.from({ length: 19 }, (_, index) => <line key={`h-${index}`} x1="45" y1={132 + index * 21} x2="435" y2={132 + index * 21} />)}
       </g>
 
       <g fill="none" strokeLinecap="round">
